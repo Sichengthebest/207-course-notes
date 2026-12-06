@@ -2,13 +2,21 @@ public class Rectangle {
   private double width;
   private double height;
 
+
+  /**
+   * Creates a new rectangle object.
+   *
+   * @param width the width of the rectangle
+   * @param height the height of the rectangle
+   */
   public Rectangle(double width, double height) {
     this.width = width;
     this.height = height;
   }
 
   /**
-   * Returns the area of this rectangle
+   * Returns the area of this rectangle.
+   *
    * @return the area of this rectangle (width times height)
    */
   public double area() {
@@ -16,7 +24,8 @@ public class Rectangle {
   }
 
   /**
-   * Scales both dimensions of the rectangle
+   * Scales both dimensions of the rectangle.
+   *
    * @param factor the scale factor
    */
   public void scale(double factor) {
