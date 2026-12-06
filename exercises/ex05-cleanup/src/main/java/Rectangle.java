@@ -1,3 +1,7 @@
+/**
+ * A rectangle defined by its width and height, which can report its area, be scaled, and be compared to
+ * another rectangle by size.
+ */
 public class Rectangle {
   private double width;
   private double height;
