@@ -27,19 +27,69 @@ abstract class Item {
   + getCatalogueNumber() : String
 }
 
-' TODO: add boxes for Book and DVD. What differs between them — a whole class,
-'       or just the value of a loan-period field?
+class DVD {
+  - title : String
+  - catalogueNumber : String
+  - maxLoan : int
+  - heldMembers : List<Member>
+  + loaned : boolean
+  + getTitle() : String
+  + getCatalogueNumber() : String
+  + borrow(member: Member) : void
+  + hold(member: Member) : void
 
-' TODO: reference-only items cannot be borrowed at all. Decide how to say that
-'       in the diagram: a subclass, or an interface (e.g. "Borrowable") that
-'       only some items realize?
+}
 
-' TODO: add Member and Librarian. What do they have in common? Add the common
-'       supertype if you think one is warranted.
+class Book {
+  - title : String
+  - catalogueNumber : String
+  - maxLoan : int
+  - heldMembers : List<Member>
+  + loaned : boolean
+  + getTitle() : String
+  + getCatalogueNumber() : String
+  + borrow(member: Member) : void
+  + hold(member: Member) : void
+}
 
-' TODO: add whatever represents a hold, and connect it to the classes that need
-'       to know about it.
+interface Borrowable {
+  - maxLoan : int
+  - heldMembers : List<Member>
+  + loaned : boolean
+  + borrow(member: Member) : void
+  + hold(member: Member) : void
+}
 
-' TODO: add the arrows between all of your types.
+class ReferenceItem {
+  - title : String
+  - catalogueNumber : String
+  + getTitle() : String
+  + getCatalogueNumber() : String
+}
+
+class Member {
+  - number : int
+  + borrowedItems : List<Borrowable>
+  + borrow(item: Borrowable) : void
+  + hold(item: Borrowable) : void
+}
+
+class Librarian {
+  - number : int
+  + borrowedItems : List<Borrowable>
+  + borrow(item: Borrowable) : void
+  + hold(item: Borrowable) : void
+  + add(item: Item) : void
+  + waiveFee(member: Member) : void
+}
+
+Item <|-- DVD : extends
+Item <|-- Book : extends
+Item <|-- ReferenceItem : extends
+Borrowable <|.. DVD : implements
+Borrowable <|.. Book : implements
+Member <-- Book : depends on
+Member <-- DVD : depends on
+Member <-- Librarian : extends
 
 @enduml
